@@ -22,6 +22,10 @@ def create_py_company(cls, name="Test Empresa Paraguay SA", **vals):
         }
     )
     cls.env.user.company_ids |= company
+    # Taxes need a tax group, which comes with the chart of accounts
+    cls.env["account.chart.template"].try_loading(
+        "py", company=company, install_demo=False
+    )
     cls.env = cls.env(
         context=dict(cls.env.context, allowed_company_ids=[company.id]),
     )
