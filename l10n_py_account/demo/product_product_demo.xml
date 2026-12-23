@@ -2,7 +2,11 @@
 <odoo noupdate="1">
     <!-- ============== PRODUCTOS CON IVA 10% ============== -->
 
-    <record id="product_iva_10_electronica" model="product.product">
+    <record
+        id="product_iva_10_electronica"
+        model="product.product"
+        context="{'allowed_company_ids': [ref('demo_company_py')]}"
+    >
         <field name="company_id" ref="demo_company_py" />
         <field name="name">Notebook Dell Inspiron</field>
         <field name="categ_id" ref="product.product_category_5" />
@@ -43,7 +47,11 @@
 
     <!-- ============== PRODUCTOS CON IVA 5% ============== -->
 
-    <record id="product_iva_5_alimento" model="product.product">
+    <record
+        id="product_iva_5_alimento"
+        model="product.product"
+        context="{'allowed_company_ids': [ref('demo_company_py')]}"
+    >
         <field name="company_id" ref="demo_company_py" />
         <field name="name">Yerba Mate Kurupí 1kg</field>
         <field name="categ_id" ref="product.product_category_5" />
@@ -63,7 +71,11 @@
         />
     </record>
 
-    <record id="product_iva_5_farmacia" model="product.product">
+    <record
+        id="product_iva_5_farmacia"
+        model="product.product"
+        context="{'allowed_company_ids': [ref('demo_company_py')]}"
+    >
         <field name="company_id" ref="demo_company_py" />
         <field name="name">Medicamento Genérico</field>
         <field name="categ_id" ref="product.product_category_5" />
@@ -85,7 +97,11 @@
 
     <!-- ============== PRODUCTOS EXENTOS ============== -->
 
-    <record id="product_exento_libro" model="product.product">
+    <record
+        id="product_exento_libro"
+        model="product.product"
+        context="{'allowed_company_ids': [ref('demo_company_py')]}"
+    >
         <field name="company_id" ref="demo_company_py" />
         <field name="name">Libro "Historia del Paraguay"</field>
         <field name="categ_id" ref="product.product_category_5" />
